@@ -85,3 +85,21 @@ The pagination bug was reproduced successfully. The performance recommendation w
 - The pagination correction has not yet been implemented.
 - Results should not be generalized to all AI reviewers or applications.
 
+## Fairness and Information Leakage
+
+Case 01 was used as a pilot to test the review workflow.
+
+The PR description disclosed the pagination failure:
+three reports shared a timestamp, the first page returned two
+records, and the second page returned no records despite one
+remaining record.
+
+Therefore, pagination detection cannot be treated as independent
+for either Proofline or Greptile.
+
+Greptile independently reported the missing database index.
+Its mention of the pagination issue in the summary is not counted
+as a detected finding.
+
+Case 01 is excluded from the blinded provider comparison.
+Its results are retained as pilot evidence.
