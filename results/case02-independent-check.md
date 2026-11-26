@@ -69,3 +69,64 @@ specific case, not general reviewer accuracy.
 
 Case 02 is treated as a pilot/validation case and excluded
 from the blinded provider comparison.
+
+## Additional Finding: SQLite Locking During Streaming
+
+Provider: Greptile
+
+Review:
+https://github.com/nahul100-review-lab/greptile-review-case02/pull/1
+
+Finding:
+The database read cursor remains active while export output is
+being written. In SQLite rollback-journal mode, a concurrent
+writer may fail to commit while the reader holds its read lock.
+
+Independent verification:
+- Used a file-backed SQLite database.
+- Used two separate database connections.
+- Set journal_mode=DELETE.
+- Kept the export cursor active during output.
+- Attempted an UPDATE and commit from the second connection.
+- The second connection returned: database is locked.
+
+Test limitation:
+The initial test used a 200 ms busy timeout rather than the
+default five-second timeout. The locking conflict is confirmed;
+the default timeout behavior requires a separate verification.
+
+Classification:
+Confirmed bug under the tested SQLite configuration.
+
+Scoring treatment:
+This finding was discovered after provider reviews had begun.
+It was not part of the pre-registered expected findings.
+Therefore, it is reported as an exploratory reviewer-discovered
+finding and excluded from the primary precision, recall, and
+F1-score calculations.
+
+Greptile identified this issue. Proofline did not.
+
+## Updated Provider Comparison
+
+| Finding | Proofline | Greptile |
+|---|---|---|
+| CSV formatting bug | Identified | Identified |
+| SQLite read-lock issue | Not identified | Identified |
+
+## Primary Numerical Evaluation
+
+The pre-registered CSV formatting bug remains the only finding
+used in the primary comparison.
+
+| Metric | Proofline | Greptile |
+|---|---:|---:|
+| True positives | 1 | 1 |
+| False positives | 0 | 0 |
+| False negatives | 0 | 0 |
+| Precision | 1.00 | 1.00 |
+| Recall | 1.00 | 1.00 |
+| F1-score | 1.00 | 1.00 |
+
+These are pilot-case scores, not evidence of general reviewer
+accuracy. The additional SQLite finding is reported separately.
