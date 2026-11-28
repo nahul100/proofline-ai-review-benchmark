@@ -22,8 +22,6 @@ are retrospective; the tracked Case 03–08 expected files were committed after
 the provider review timestamps, so the repository cannot independently prove
 their pre-review freeze time.
 
-See the [final submission audit](results/final-submission-report.md) for the
-coverage table, reported scores, limitations, and exact reproduction commands.
 The registered scoring rules are in [docs/scoring-protocol.md](docs/scoring-protocol.md);
 the experiment procedure and commands are in [docs/experiment.md](docs/experiment.md).
 
