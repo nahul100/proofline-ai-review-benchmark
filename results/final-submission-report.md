@@ -1,16 +1,16 @@
-# Final submission audit — Proofline AI Review Benchmark
+# Final submission report — Proofline AI Review Benchmark
 
 ## Project summary
 
-This private repository contains an eight-case Python/SQLite report-service
-benchmark, expected findings, independent reproducers, provider review
-records, and GitHub Actions workflows. It evaluated **Proofline** and
-**Greptile** using one private review repository per provider and case. Paired
-PRs use identical base and head commits.
+This report summarizes an eight-case Python/SQLite report-service benchmark,
+its expected findings and independent reproducers, provider review records,
+and GitHub Actions evidence. The experiment evaluated **Proofline** and
+**Greptile**, with a separate private review repository for each provider and
+case. Paired PRs use identical base and head commits.
 
-Cases 01–02 are pilots and are excluded from the fresh comparison. Cases 03–08
-are the held-out evaluation cases. The current record has 11 completed review
-pairs overall (including pilots), but only 7 of 12 held-out pairs completed.
+Cases 01–02 are pilot cases and are excluded from the held-out comparison.
+Cases 03–08 are the held-out evaluation cases. Across all cases, 11 of 16
+provider-case pairs completed; among the held-out cases, 7 of 12 completed.
 
 ## Providers and coverage
 
@@ -145,19 +145,15 @@ five failing batch-boundary checks; that is the expected defect observation.
 The other seven scripts ran successfully during this audit. They use local
 SQLite or the local handler/verifier and do not require AWS.
 
-For CI, [run 46124446077](https://github.com/nahul100/proofline-ai-review-benchmark/actions/runs/46124446077)
-completed successfully on commit `91c41312ca686c961dd357482ebcfc77c177aff2`.
-Its job packaged the commit and smoke-tested the Lambda handler locally.
-That run predates the current documentation-only audit edits; those edits
-were not included in the run.
-There is no recorded run of `.github/workflows/aws.yml`.
-
 ## CI and AWS deployment
 
-The latest recorded `Check the sample application` workflow passed its
-package-and-local-smoke step. This validates local packaging and one simulated
-handler invocation; it does not validate cloud permissions, AWS deployment,
-CloudFormation, a live Lambda, or a cloud request ID.
+[Run 46124446077](https://github.com/nahul100/proofline-ai-review-benchmark/actions/runs/46124446077)
+completed successfully on commit `91c41312ca686c961dd357482ebcfc77c177aff2`.
+It packaged that commit and ran a local Lambda-handler smoke test. The run
+predates these documentation-only audit edits, which were not included. The
+local smoke test does not validate cloud permissions, AWS deployment,
+CloudFormation, a live Lambda, or a cloud request ID. There is no recorded run
+of `.github/workflows/aws.yml`.
 
 The user had no AWS subscription. **AWS deployment and cloud verification
 were not completed.** No deployment receipt, AWS workflow URL, or live
